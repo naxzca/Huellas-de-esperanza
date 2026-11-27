@@ -19,7 +19,7 @@ export async function sendPasswordResetEmail({ to, name, resetUrl }: { to: strin
       from: required('RESEND_FROM_EMAIL'),
       to: [to],
       subject: 'Restablece tu contraseña — Huellas de Esperanza',
-      html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#21332d"><h1 style="color:#14543e">Huellas de Esperanza</h1><p>Hola, ${escapeHtml(name)}.</p><p>Recibimos una solicitud para restablecer tu contraseña. Este enlace vence en 30 minutos y solo puede utilizarse una vez.</p><p style="margin:30px 0"><a href="${escapeHtml(resetUrl)}" style="padding:13px 20px;border-radius:10px;background:#1f7a5a;color:white;text-decoration:none;font-weight:bold">Crear una nueva contraseña</a></p><p>Si no solicitaste este cambio, ignora este correo. Tu contraseña actual seguirá funcionando.</p></div>`
+      html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#21332d"><h1 style="color:#14543e">Huellas de Esperanza</h1><p>Hola, ${escapeHtml(name)}.</p><p>Recibimos una solicitud para restablecer tu contraseña. Este enlace vence en 1 hora y solo puede utilizarse una vez.</p><p style="margin:30px 0"><a href="${escapeHtml(resetUrl)}" style="padding:13px 20px;border-radius:10px;background:#1f7a5a;color:white;text-decoration:none;font-weight:bold">Crear una nueva contraseña</a></p><p>Si no solicitaste este cambio, ignora este correo. Tu contraseña actual seguirá funcionando.</p></div>`
     })
   });
   if (!response.ok) {

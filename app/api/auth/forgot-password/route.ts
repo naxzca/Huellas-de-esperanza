@@ -19,7 +19,7 @@ export async function POST(request: Request) {
 
     const token = randomBytes(32).toString('hex');
     const tokenHash = createHash('sha256').update(token).digest('hex');
-    const expiresAt = new Date(Date.now() + 30 * 60 * 1000).toISOString();
+    const expiresAt = new Date(Date.now() + 60 * 60 * 1000).toISOString();
     await db.from('password_reset_tokens').delete().eq('user_id', user.id).is('used_at', null);
     const { error: insertError } = await db.from('password_reset_tokens').insert({ user_id: user.id, token_hash: tokenHash, expires_at: expiresAt });
     if (insertError) throw insertError;
